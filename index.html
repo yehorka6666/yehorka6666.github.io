@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yegor Khudonogov</title>
+<meta name="description" content="Yegor Khudonogov — code, cars, capital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#050605}
+a{color:#E9F5E4;text-decoration:none}a:hover{color:#A6F56B}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes spin{from{transform:rotateX(18deg) rotateY(0)}to{transform:rotateX(18deg) rotateY(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.15);opacity:1}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes swapA{from{opacity:0;transform:translateY(60%);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes swapB{from{opacity:0;transform:translateY(60%);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.spin{animation:spin 18s linear infinite;transform-style:preserve-3d}
+.core{animation:breathe 4s ease-in-out infinite}
+.mq{animation:mq 30s linear infinite}
+.in{animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.caret{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+.tile{transition:border-color .4s,transform .4s,background .4s}
+.tile:hover{border-color:#A6F56B !important;transform:translateY(-6px);background:#0E140C !important}
+@supports (animation-timeline: view()){
+.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+.rv2{animation:rise linear both;animation-timeline:view();animation-range:entry 10% cover 40%}
+.rv3{animation:rise linear both;animation-timeline:view();animation-range:entry 20% cover 50%}}
+</style>
+<style>html{scroll-behavior:smooth}</style>
+</head>
+<body>
+<div id="root" style="background: #050605; color: #E9F5E4; font-family: 'Inter', sans-serif; position: relative; overflow-x: clip; -webkit-font-smoothing: antialiased">
+
+<div id="glow" aria-hidden="true" style="position: absolute; left: -999px; top: -999px; width: 620px; height: 620px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(166,245,107,0.13) 0%, rgba(166,245,107,0) 60%); mix-blend-mode: screen; pointer-events: none; z-index: 50; transition: left .18s ease-out, top .18s ease-out"></div>
+
+<nav style="position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 24px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="display: flex; gap: 10px; align-items: center">
+<span style="padding: 6px 12px; border: 1px solid #2B3A26; border-radius: 6px; background: #0B0F0A">◉ YK.SYS</span>
+<span style="color: #6F8068">ALA <span id="clock">--:--:--</span></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; color: #9DB096">
+<a href="#stats">Stats</a>
+<a href="#worked">Worked at</a>
+<a href="#rs6">RS6</a>
+<a href="#contact" style="padding: 10px 18px; border-radius: 999px; background: #E9F5E4; color: #050605; font-weight: 700">Contact</a>
+</div>
+</nav>
+
+<header id="top" style="position: relative; min-height: 900px; box-sizing: border-box; padding: 120px 32px 48px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid #141C12">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1100px; pointer-events: none">
+<div style="position: absolute; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(166,245,107,0.28) 0%, rgba(166,245,107,0) 62%); filter: blur(30px)"></div>
+<div class="spin" style="position: relative; width: 460px; height: 460px">
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .7; transform: rotateY(0deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(30deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .45; transform: rotateY(60deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(90deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .45; transform: rotateY(120deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(150deg)"></div>
+<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #A6F56B; opacity: .5; transform: rotateX(90deg)"></div>
+<div style="position: absolute; inset: 70px; border-radius: 50%; border: 1px solid #A6F56B; opacity: .35; transform: rotateX(90deg)"></div>
+</div>
+<div class="core" style="position: absolute; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #F3FFE9 0%, #A6F56B 35%, rgba(166,245,107,0) 72%); box-shadow: 0 0 80px 20px rgba(166,245,107,0.35)"></div>
+</div>
+
+<h1 class="in" style="position: relative; margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(52px, 8.5vw, 132px); line-height: 0.95; letter-spacing: -0.05em">Yegor<br>Khudonogov</h1>
+
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div class="in" style="max-width: 380px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; color: #9DB096; animation-delay: .3s">
+<div style="color: #A6F56B; margin-bottom: 12px">&gt; I write code that <span id="word" style="display: inline-block; animation: swapA .6s cubic-bezier(.2,.7,.2,1) both">accelerates</span><span class="caret" style="background: #A6F56B"></span></div>
+Software engineer, founder and Audi RS6 driver. Ex-Google, Microsoft, OpenAI, Anthropic, Valve, NVIDIA. Building fast systems from Almaty for the world.
+</div>
+<div class="in" style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(44px, 6.5vw, 100px); line-height: 0.95; letter-spacing: -0.05em; animation-delay: .15s">Code. Cars.<br><span style="color: #A6F56B">Capital.</span></div>
+</div>
+</header>
+
+<section id="stats" style="max-width: 1320px; margin: 0 auto; padding: 140px 32px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; margin-bottom: 56px">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(40px, 5.5vw, 80px); line-height: 1; letter-spacing: -0.05em">The<br><span style="color: #A6F56B">specs</span></h2>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em; text-transform: uppercase">[01] — System readout</div>
+</div>
+<div id="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div class="tile rv" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">IELTS</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 88px; line-height: 1; letter-spacing: -0.06em; color: #A6F56B"><span data-count="8.5" data-dec="1">0.0</span></div>
+</div>
+<div class="tile rv2" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">GPA</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 88px; line-height: 1; letter-spacing: -0.06em; color: #A6F56B"><span data-count="5" data-dec="1">0.0</span></div>
+</div>
+<div class="tile rv3" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">SAT</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 88px; line-height: 1; letter-spacing: -0.06em; color: #A6F56B"><span data-count="1600" data-dec="0">0</span></div>
+</div>
+<div class="tile rv" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">OS</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em">Linux</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">Terminal is home. GUI is optional.</div></div>
+</div>
+<div class="tile rv2" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">LANG</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em">Python</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">Automation, AI, backends.</div></div>
+</div>
+<div class="tile rv3" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">FOCUS</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em">Cyber Sec</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">Finding holes before others do.</div></div>
+</div>
+<div class="tile rv" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">BUSINESS</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em; color: #A6F56B">$$$$$</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">My own company. Paid in USD.</div></div>
+</div>
+<div class="tile rv2" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">GARAGE</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em">Audi RS6</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">Light green. Loud V8.</div></div>
+</div>
+<div class="tile rv3" style="padding: 32px; min-height: 230px; box-sizing: border-box; border: 1px solid #1C2618; border-radius: 22px; background: #090C08; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">BASE</div>
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 44px; letter-spacing: -0.04em">Almaty</div><div style="margin-top: 8px; color: #9DB096; font-size: 15px">Kazakhstan → the world.</div></div>
+</div>
+</div>
+</section>
+
+<section id="worked" style="padding: 40px 0 140px">
+<div class="rv" style="max-width: 1320px; margin: 0 auto 48px; padding: 0 32px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
+<h2 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(40px, 5.5vw, 80px); line-height: 1; letter-spacing: -0.05em">Worked<br><span style="color: #A6F56B">at</span></h2>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em; text-transform: uppercase">[02] — Career log</div>
+</div>
+<div style="border-top: 1px solid #141C12; border-bottom: 1px solid #141C12; padding: 40px 0; overflow: hidden; white-space: nowrap">
+<div class="mq" style="display: inline-flex; gap: 72px; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: clamp(40px, 5vw, 72px); letter-spacing: -0.04em; color: #E9F5E4">
+<span>Google</span><span style="color: #A6F56B">◆</span><span>Microsoft</span><span style="color: #A6F56B">◆</span><span>OpenAI · ChatGPT</span><span style="color: #A6F56B">◆</span><span>Anthropic · Claude</span><span style="color: #A6F56B">◆</span><span>Valve · Steam</span><span style="color: #A6F56B">◆</span><span>NVIDIA</span><span style="color: #A6F56B">◆</span>
+<span>Google</span><span style="color: #A6F56B">◆</span><span>Microsoft</span><span style="color: #A6F56B">◆</span><span>OpenAI · ChatGPT</span><span style="color: #A6F56B">◆</span><span>Anthropic · Claude</span><span style="color: #A6F56B">◆</span><span>Valve · Steam</span><span style="color: #A6F56B">◆</span><span>NVIDIA</span><span style="color: #A6F56B">◆</span>
+</div>
+</div>
+</section>
+
+<section style="position: relative">
+<div style="position: sticky; top: 0; z-index: 1; min-height: 860px; box-sizing: border-box; padding: 100px 32px; background: #0A0D09; border-top: 1px solid #1C2618; border-radius: 32px 32px 0 0; display: flex; align-items: center">
+<div style="max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">[03] — BUSINESS</div>
+<h2 style="margin: 24px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(48px, 7vw, 112px); line-height: 0.95; letter-spacing: -0.05em">My own<br>company.<br><span style="color: #A6F56B">Lots of $.</span></h2>
+</div>
+<p style="flex: 1 1 300px; margin: 0; font-size: 19px; line-height: 1.65; color: #9DB096">I don't just write code for others — I run my own business and get paid in US dollars. A lot of them.</p>
+</div>
+</div>
+
+<div id="rs6" style="position: sticky; top: 0; z-index: 2; min-height: 860px; box-sizing: border-box; padding: 100px 32px; background: #0D120B; border-top: 1px solid #2B3A26; border-radius: 32px 32px 0 0; box-shadow: 0 -30px 80px rgba(0,0,0,0.6); display: flex; align-items: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(circle, rgba(166,245,107,0.22) 0%, rgba(166,245,107,0) 60%); pointer-events: none"></div>
+<div style="position: relative; max-width: 1320px; width: 100%; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">[04] — GARAGE · I LOVE AUDI</div>
+<div style="margin-top: 24px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: clamp(120px, 20vw, 300px); line-height: 0.85; letter-spacing: -0.07em; color: #A6F56B; text-shadow: 0 0 60px rgba(166,245,107,0.35)">RS6</div>
+<div style="margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: clamp(22px, 2.4vw, 34px); letter-spacing: -0.02em">Audi RS6 Avant — in light green.</div>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px">
+<div style="display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #2B3A26"><span style="color: #6F8068">ENGINE</span><span>4.0 V8 Biturbo</span></div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #2B3A26"><span style="color: #6F8068">DRIVE</span><span>quattro</span></div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #2B3A26"><span style="color: #6F8068">COLOR</span><span style="display: flex; gap: 10px; align-items: center"><span style="width: 18px; height: 18px; border-radius: 50%; background: #A6F56B; box-shadow: 0 0 16px #A6F56B"></span>Light green</span></div>
+<div style="display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid #2B3A26"><span style="color: #6F8068">MOOD</span><span>Always fast</span></div>
+</div>
+</div>
+</div>
+
+<div style="position: sticky; top: 0; z-index: 3; min-height: 860px; box-sizing: border-box; padding: 100px 32px; background: #E9F5E4; color: #050605; border-radius: 32px 32px 0 0; box-shadow: 0 -30px 80px rgba(0,0,0,0.6); display: flex; align-items: center">
+<div style="max-width: 1320px; width: 100%; margin: 0 auto">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5A44; letter-spacing: 0.1em">[05] — IDENTITY</div>
+<h2 style="margin: 24px 0 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(52px, 8vw, 128px); line-height: 0.95; letter-spacing: -0.055em">Genius.<br>Playboy.<br>Philanthropist.</h2>
+<p style="margin: 40px 0 0; font-family: 'JetBrains Mono', monospace; font-size: clamp(18px, 2vw, 26px); color: #2E3A2A">Like Tony Stark — but from Almaty.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" style="position: relative; z-index: 4; background: #050605; padding: 160px 32px 120px; text-align: center">
+<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068; letter-spacing: 0.1em">[06] — CONTACT</div>
+<h2 class="rv" style="margin: 28px auto 0; max-width: 1100px; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(48px, 7.5vw, 120px); line-height: 0.95; letter-spacing: -0.055em">Let's build<br>something <span style="color: #A6F56B">loud</span></h2>
+<div class="rv2" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; font-family: 'JetBrains Mono', monospace">
+<a href="mailto:you@example.com" style="padding: 20px 36px; border-radius: 999px; background: #A6F56B; color: #050605; font-weight: 700; font-size: 15px">[YOUR EMAIL]</a>
+<a href="https://t.me/" style="padding: 20px 36px; border-radius: 999px; border: 1px solid #2B3A26; font-size: 15px">Telegram [@USERNAME]</a>
+</div>
+<div style="max-width: 1320px; margin: 140px auto 0; padding-top: 28px; border-top: 1px solid #141C12; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #6F8068">
+<span>© 2026 YEGOR KHUDONOGOV</span>
+<span>BUILT FAST. LIKE EVERYTHING I DO.</span>
+</div>
+</section>
+
+</div>
+
+<script>
+(function(){
+var WORDS=['accelerates','ships','hacks','prints $$$'],w=0,el=document.getElementById('word');
+setInterval(function(){w=(w+1)%WORDS.length;el.textContent=WORDS[w];el.style.animationName=(w%2?'swapA':'swapB');},2400);
+var clock=document.getElementById('clock');
+function tick(){try{clock.textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Almaty',hour:'2-digit',minute:'2-digit',second:'2-digit'});}catch(e){}}
+tick();setInterval(tick,1000);
+var started=false,nums=document.querySelectorAll('[data-count]');
+function start(){if(started)return;started=true;var t0=performance.now();
+(function step(t){var k=Math.min(1,(t-t0)/1600),p=1-Math.pow(1-k,3);
+nums.forEach(function(n){var v=parseFloat(n.dataset.count)*p;n.textContent=v.toFixed(parseInt(n.dataset.dec,10));});
+if(k<1)requestAnimationFrame(step);})(t0);}
+var grid=document.getElementById('stats-grid');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){start();io.disconnect();}},{threshold:.25});io.observe(grid);}else start();
+var root=document.getElementById('root'),glow=document.getElementById('glow'),raf;
+root.addEventListener('mousemove',function(e){var r=root.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){glow.style.left=x+'px';glow.style.top=y+'px';});});
+})();
+</script>
+</body>
+</html>
