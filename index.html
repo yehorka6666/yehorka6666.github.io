@@ -51,19 +51,10 @@ a{color:#E9F5E4;text-decoration:none}a:hover{color:#A6F56B}
 </nav>
 
 <header id="top" style="position: relative; min-height: 900px; box-sizing: border-box; padding: 120px 32px 48px; display: flex; flex-direction: column; justify-content: space-between; border-bottom: 1px solid #141C12">
-<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; perspective: 1100px; pointer-events: none">
-<div style="position: absolute; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(166,245,107,0.28) 0%, rgba(166,245,107,0) 62%); filter: blur(30px)"></div>
-<div class="spin" style="position: relative; width: 460px; height: 460px">
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .7; transform: rotateY(0deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(30deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .45; transform: rotateY(60deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(90deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .45; transform: rotateY(120deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px solid #A6F56B; opacity: .55; transform: rotateY(150deg)"></div>
-<div style="position: absolute; inset: 0; border-radius: 50%; border: 1px dashed #A6F56B; opacity: .5; transform: rotateX(90deg)"></div>
-<div style="position: absolute; inset: 70px; border-radius: 50%; border: 1px solid #A6F56B; opacity: .35; transform: rotateX(90deg)"></div>
-</div>
-<div class="core" style="position: absolute; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle, #F3FFE9 0%, #A6F56B 35%, rgba(166,245,107,0) 72%); box-shadow: 0 0 80px 20px rgba(166,245,107,0.35)"></div>
+<!-- Animated 3D bars background (Three.js) -->
+<div aria-hidden="true" style="position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0">
+<div id="bars-bg" style="position: absolute; inset: 0"></div>
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5,6,5,0.75) 0%, rgba(5,6,5,0.2) 45%, rgba(5,6,5,0) 70%), linear-gradient(180deg, rgba(5,6,5,0.35) 0%, rgba(5,6,5,0) 30%, rgba(5,6,5,0) 70%, rgba(5,6,5,0.9) 100%)"></div>
 </div>
 
 <h1 class="in" style="position: relative; margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 400; font-size: clamp(52px, 8.5vw, 132px); line-height: 0.95; letter-spacing: -0.05em">Yegor<br>Khudonogov</h1>
@@ -204,6 +195,93 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 var root=document.getElementById('root'),glow=document.getElementById('glow'),raf;
 root.addEventListener('mousemove',function(e){var r=root.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){glow.style.left=x+'px';glow.style.top=y+'px';});});
 })();
+</script>
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+{
+  const host = document.getElementById('bars-bg');
+  if (host) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const small = innerWidth < 700;
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'low-power' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block';
+    host.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x050605, 22, 40);
+    const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
+
+    scene.add(new THREE.AmbientLight(0xE9F5E4, 0.35));
+    const key = new THREE.DirectionalLight(0xF3FFE9, 2.2); key.position.set(-6, 9, 7); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xA6F56B, 1.6); rim.position.set(8, 2, -6); scene.add(rim);
+
+    const N = small ? 34 : 52, GAP = 0.3;
+    const dark = new THREE.Color(0x4A5A44), mid = new THREE.Color(0x6F8068), neon = new THREE.Color(0xA6F56B);
+    const geo = new THREE.BoxGeometry(0.1, 1, 2.4);
+    const group = new THREE.Group(); scene.add(group);
+    const bars = [];
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1);
+      const c = u < 0.55 ? dark.clone().lerp(mid, u / 0.55) : mid.clone().lerp(neon, Math.min(1, (u - 0.55) / 0.2));
+      const glow = Math.max(0, (u - 0.6) / 0.4);
+      const mat = new THREE.MeshStandardMaterial({ color: c, roughness: 0.45, metalness: 0.25, emissive: neon, emissiveIntensity: glow * 0.35 });
+      const m = new THREE.Mesh(geo, mat);
+      m.position.x = (i - (N - 1) / 2) * GAP;
+      group.add(m); bars.push({ m, u });
+    }
+    const P = { ry: -0.38, cx: 1.2, cy: 5.2, cz: 30, gx: 0.8, gy: -0.8, lx: -0.6, ly: -1.2 };
+    const PN = { ry: -0.38, cx: 2, cy: 6.5, cz: 44, gx: 0, gy: -3, lx: 0, ly: -1.5 };
+
+    let tx = 0, ty = 0, mx = 0, my = 0;
+    addEventListener('pointermove', e => { tx = e.clientX / innerWidth - 0.5; ty = e.clientY / innerHeight - 0.5; }, { passive: true });
+
+    function size() {
+      const w = host.clientWidth || 1, h = host.clientHeight || 1;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const narrow = w < 700;
+      const q = narrow ? PN : P;
+      camera.position.set(q.cx, q.cy, q.cz);
+      group.position.set(q.gx, q.gy, 0);
+      group.rotation.y = q.ry;
+      camera.lookAt(q.lx, q.ly, 0);
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(size).observe(host); size();
+
+    function frame(t) {
+      t *= 0.001;
+      for (const { m, u } of bars) {
+        const p = u * Math.PI * 2.2;
+        const s = Math.sin(p - t * 0.6);
+        m.position.y = s * 0.9;
+        m.position.z = Math.cos(p * 0.8 - t * 0.45) * 0.9;
+        m.scale.y = 2.1 + Math.sin(p * 1.3 - t * 0.8) * 0.7;
+        m.rotation.y = Math.sin(p - t * 0.6) * 0.18;
+      }
+      mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      camera.position.x += (mx * 1.6 + (host.clientWidth < 700 ? PN : P).cx - camera.position.x) * 0.05;
+      group.rotation.x = 0.05 + my * 0.12;
+      camera.lookAt(...((host.clientWidth < 700) ? [PN.lx, PN.ly] : [P.lx, P.ly]), 0);
+      renderer.render(scene, camera);
+    }
+
+    let on = true, raf = 0;
+    const loop = t => { frame(t); if (on) raf = requestAnimationFrame(loop); };
+    if (reduce) frame(4000);
+    else {
+      new IntersectionObserver(([e]) => {
+        const v = e.isIntersecting;
+        if (v && !on) { on = true; raf = requestAnimationFrame(loop); }
+        if (!v) { on = false; cancelAnimationFrame(raf); }
+      }).observe(host);
+      raf = requestAnimationFrame(loop);
+    }
+  }
+}
 </script>
 </body>
 </html>
