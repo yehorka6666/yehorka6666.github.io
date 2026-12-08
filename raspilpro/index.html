@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>РаспилПро — соберите свою мебель</title>
+<meta name="description" content="Цех в Алматы: распил ЛДСП, закатка кромки и корпусная мебель. Соберите шкаф в конфигураторе и отправьте размеры в WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Onest:wght@400;500;600;700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo" href="#" id="home" aria-label="РаспилПро">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><mask id="lg-m"><rect width="100" height="100" fill="#fff"/><circle cx="39" cy="50" r="26.5" fill="#000"/></mask></defs>
+      <circle cx="50" cy="50" r="46.5" fill="none" stroke="currentColor" stroke-width="4.5"/>
+      <g fill="currentColor" mask="url(#lg-m)"><path d="M44 31 L66 25 L88 33 L66 40 Z"/><path d="M44 34.2 L66 43.2 L88 36.2 V40.6 L66 47.6 L44 38.6 Z"/><path d="M44 41.4 L66 50.4 L88 43.4 V47.8 L66 54.8 L44 45.8 Z"/><path d="M44 48.6 L66 57.6 L88 50.6 V55.0 L66 62.0 L44 53.0 Z"/><path d="M44 55.8 L66 64.8 L88 57.8 V62.2 L66 69.2 L44 60.2 Z"/></g>
+      <path class="mark-blade" fill="currentColor" fill-rule="evenodd" d="M62.0 50.0 L56.5 51.8 L59.7 60.0 L54.1 59.2 L53.3 68.0 L48.7 64.7 L44.1 72.4 L41.4 67.4 L33.9 72.4 L33.7 66.8 L24.7 68.0 L26.9 62.8 L18.3 60.0 L22.5 56.2 L16.0 50.0 L21.5 48.2 L18.3 40.0 L23.9 40.8 L24.7 32.0 L29.3 35.3 L33.9 27.6 L36.6 32.6 L44.1 27.6 L44.3 33.2 L53.3 32.0 L51.1 37.2 L59.7 40.0 L55.5 43.8ZM45.2 50a6.2 6.2 0 1 0 -12.4 0a6.2 6.2 0 1 0 12.4 0Z"/>
+    </svg>
+    <span class="word">Распил<b>Про</b></span>
+  </a>
+  <nav class="tabs" aria-label="Разделы">
+    <button type="button" data-open="services">услуги</button>
+    <button type="button" data-open="shop">цех</button>
+    <button type="button" data-open="reviews">отзывы</button>
+    <button type="button" data-open="contacts">контакты</button>
+  </nav>
+  <a class="btn wa" href="https://wa.me/77057263986" target="_blank" rel="noopener"><span>написать в whatsapp</span> ↗</a>
+</header>
+
+<main class="app">
+  <!-- сцена -->
+  <section class="scene" aria-label="3D-модель мебели">
+    <canvas id="cab3d"></canvas>
+    <div class="lead">
+      <h1>соберите <span id="tAcc">шкаф</span>,<br>мы распилим<br>и закатаем.</h1>
+      <span class="stick s1">ЛДСП</span><span class="stick s2">размер в размер</span>
+      <p class="note">ЦЕХ · КАЗАКОВА, 2 · АЛМАТЫ</p>
+    </div>
+    <span class="dim" id="dimW"></span><span class="dim" id="dimH"></span><span class="dim" id="dimD"></span>
+    <div class="scene-tools">
+      <button type="button" id="btnExplode" aria-pressed="false">разобрать на детали</button>
+      <button type="button" id="btnDoors" aria-pressed="false">открыть двери</button>
+    </div>
+    <p class="hint">↔ крутите модель мышкой</p>
+  </section>
+
+  <!-- параметры -->
+  <aside class="panel params" aria-label="Параметры">
+    <p class="cap">001 — что собираем</p>
+    <div class="types" id="types" role="group" aria-label="Тип мебели">
+      <button type="button" class="on" data-t="wardrobe">шкаф</button><button type="button" data-t="kupe">купе</button><button type="button" data-t="rack">стеллаж</button><button type="button" data-t="tumba">тумба</button><button type="button" data-t="komod">комод</button><button type="button" data-t="desk">стол</button><button type="button" data-t="kitchen">кухня</button><button type="button" data-t="hall">прихожая</button><button type="button" data-t="bed">кровать</button>
+    </div>
+    <p class="cap sub">или готовый набор</p>
+    <div class="presets" id="presets" role="group" aria-label="Готовые наборы"></div>
+    <label class="row"><span id="lW">ширина</span><input type="range" id="pW" min="400" max="2400" step="50" value="1200"><output id="oW">1200</output></label>
+    <label class="row"><span id="lH">высота</span><input type="range" id="pH" min="600" max="2600" step="50" value="2000"><output id="oH">2000</output></label>
+    <label class="row"><span id="lD">глубина</span><input type="range" id="pD" min="300" max="650" step="10" value="450"><output id="oD">450</output></label>
+    <div class="row" id="rowShelves"><span id="labShelves">полки</span>
+      <div class="step"><button type="button" data-d="-1" aria-label="Меньше полок">−</button><output id="oS">3</output><button type="button" data-d="1" aria-label="Больше полок">+</button></div>
+    </div>
+    <div class="row" id="rowDoors"><span>фасады</span>
+      <div class="seg" id="segDoors"><button type="button" class="on" data-v="1">с дверями</button><button type="button" data-v="0">открытый</button></div>
+    </div>
+    <p class="cap sub">корпус — <b id="nBody">дуб сонома</b></p>
+    <div class="chips" id="chBody" role="radiogroup" aria-label="Декор корпуса"></div>
+    <p class="cap sub">фасады — <b id="nDoor">графит</b></p>
+    <div class="chips" id="chDoor" role="radiogroup" aria-label="Декор фасадов"></div>
+    <p class="cap sub">кромка — <b id="nEdge">в цвет</b></p>
+    <div class="chips" id="chEdge" role="radiogroup" aria-label="Цвет кромки"></div>
+  </aside>
+
+  <!-- деталировка -->
+  <aside class="panel spec" aria-label="Деталировка">
+    <p class="cap">002 — деталировка</p>
+    <table class="parts" id="parts"><thead><tr><th>деталь</th><th>шт</th><th>размер, мм</th></tr></thead><tbody></tbody></table>
+    <dl class="totals">
+      <div><dt>ЛДСП</dt><dd id="tArea">—</dd></div>
+      <div><dt>кромка</dt><dd id="tEdge">—</dd></div>
+      <div><dt>листов</dt><dd id="tSheets">—</dd></div>
+    </dl>
+    <p class="fine">Расчёт примерный, плита 16 мм. Точную деталировку и цену даёт цех.</p>
+    <a class="btn go" id="sendWa" href="#" target="_blank" rel="noopener">отправить размеры в whatsapp ↗</a>
+  </aside>
+
+  <!-- отзыв-строка -->
+  <button type="button" class="ticker" data-open="reviews" aria-label="Открыть отзывы">
+    <span class="tk-rate">★ 5.0 · 2ГИС</span>
+    <span class="tk-text" id="tkText"></span>
+    <span class="tk-who" id="tkWho"></span>
+  </button>
+</main>
+
+<!-- выезжающие разделы -->
+<div class="scrim" id="scrim" hidden></div>
+<section class="drawer" id="drawer" hidden aria-modal="true" role="dialog" aria-labelledby="dTitle">
+  <header>
+    <nav class="d-tabs" id="dTabs" aria-label="Разделы">
+      <button type="button" data-open="services">услуги</button>
+      <button type="button" data-open="shop">цех</button>
+      <button type="button" data-open="reviews">отзывы</button>
+      <button type="button" data-open="contacts">контакты</button>
+    </nav>
+    <button type="button" id="dClose" aria-label="Закрыть">✕</button>
+    <p class="cap" id="dNum"></p><h2 id="dTitle"></h2>
+  </header>
+  <div class="d-body" id="dBody"></div>
+</section>
+
+<template id="t-services">
+  <ol class="svc">
+    <li><figure class="tape"><img src="assets/photo/saw.jpg" alt="Форматно-раскроечный станок в цеху"></figure><div><b>распил ЛДСП, МДФ, фанеры</b><p>По карте раскроя или списку размеров, на новых станках. Можно со своим материалом, берём и мелкие заказы.</p></div></li>
+    <li><figure class="tape"><img src="assets/photo/panels.jpg" alt="Детали с кромкой ПВХ"></figure><div><b>закатка кромки ПВХ</b><p>Ровный торец без щелей. Кромку подбираем под цвет плиты.</p><small>фото — пример</small></div></li>
+    <li><figure class="tape"><img src="assets/photo/truck.jpg" alt="Машина доставки в цеху"></figure><div><b>закуп и доставка</b><p>Сами купим плиту и кромку, распилим и привезём детали.</p></div></li>
+    <li><figure class="tape"><img src="assets/photo/wardrobe.jpg" alt="Встроенный шкаф, пример интерьера"></figure><div><b>корпусная мебель на заказ</b><p>Шкафы, гардеробные, прихожие, стеллажи под ваши размеры — от раскроя до сборки.</p><small>фото — пример интерьера</small></div></li>
+  </ol>
+</template>
+<template id="t-shop">
+  <p class="d-lead">Настоящие фото с Казакова, 2: станки, офис и стена образцов.</p>
+  <div class="wall">
+    <figure class="pol"><img src="assets/photo/hero.jpg" alt="Кромочный станок"><figcaption>кромочный станок</figcaption></figure>
+    <figure class="pol"><img src="assets/photo/samples3.jpg" alt="Образцы древесных декоров"><figcaption>древесные декоры</figcaption></figure>
+    <figure class="pol"><img src="assets/photo/office.jpg" alt="Офис"><figcaption>офис</figcaption></figure>
+    <figure class="pol"><img src="assets/photo/samples.jpg" alt="Образцы цветных декоров"><figcaption>цветные декоры</figcaption></figure>
+    <figure class="pol"><img src="assets/photo/gate.jpg" alt="Ворота цеха"><figcaption>ворота цеха</figcaption></figure>
+    <figure class="pol"><img src="assets/photo/samples2.jpg" alt="Образцы светлых декоров"><figcaption>светлые декоры</figcaption></figure>
+  </div>
+</template>
+<template id="t-reviews">
+  <p class="d-lead">Рейтинг 5.0 · 17 оценок в 2ГИС</p>
+  <ul class="log" id="logList"></ul>
+  <a class="btn line" href="https://2gis.kz/almaty/firm/70000001106092699/tab/reviews" target="_blank" rel="noopener">все отзывы в 2гис ↗</a>
+</template>
+<template id="t-contacts">
+  <dl class="ct">
+    <div><dt>адрес</dt><dd>ул. Казакова, 2<br>Жетысуский район, Алматы</dd></div>
+    <div><dt>режим</dt><dd>пн–пт 8:00–18:00<br>обед 13:00–14:00</dd></div>
+    <div><dt>телефоны</dt><dd><a href="tel:+77057263986">+7 705 726 39 86</a><br><a href="tel:+77777263986">+7 777 726 39 86</a></dd></div>
+  </dl>
+  <div class="ct-btns">
+    <a class="btn go" href="https://wa.me/77057263986" target="_blank" rel="noopener">написать в whatsapp ↗</a>
+    <a class="btn line" href="https://2gis.kz/almaty/firm/70000001106092699" target="_blank" rel="noopener">маршрут в 2гис ↗</a>
+  </div>
+  <figure class="tape wide"><img src="assets/photo/sign.jpg" alt="Вывеска РаспилПро"></figure>
+  <p class="fine">Демо-концепт сайта, подготовлен для РаспилПро. Удалим по первой просьбе.</p>
+</template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
